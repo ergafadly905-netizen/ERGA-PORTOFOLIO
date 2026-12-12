@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Portofolio pribadi Erga Fadly Ramadhan — pelajar Teknik Komputer dan Jaringan dengan minat pada network technology dan trading technology.">
+  <title>Erga Fadly Ramadhan — Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#101010;--panel:#171717;--panel2:#1d1d1d;--text:#f3f0eb;--muted:#a29e98;--line:#30302e;--accent:#f08a43;--accent2:#ffb276;--max:1120px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .mono{font-family:"DM Mono",monospace;letter-spacing:.04em}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(16,16,16,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;letter-spacing:-.06em;font-size:1.25rem}.brand span{color:var(--accent)}
+    .navlinks{display:flex;align-items:center;gap:27px;color:#c3bfba;font-size:.82rem}
+    .navlinks a{transition:color .2s}.navlinks a:hover,.navlinks a.active{color:var(--accent2)}
+    .menu-btn{display:none;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 12px;border-radius:8px}
+    .hero{min-height:690px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:60px;padding:100px 0 90px;position:relative}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent2);font-size:.72rem;text-transform:uppercase;letter-spacing:.17em}
+    .dot{width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 15px #f08a4380}
+    h1{font-size:clamp(3.4rem,7.5vw,6.8rem);line-height:.98;letter-spacing:-.085em;margin:25px 0 24px;font-weight:800}
+    h1 em{font-style:normal;color:var(--accent)}
+    .hero-copy{max-width:610px;color:#b9b5af;font-size:1.02rem}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border-radius:7px;font-size:.84rem;font-weight:700;transition:transform .2s,background .2s,border .2s}
+    .btn:hover{transform:translateY(-3px)}
+    .btn-primary{background:var(--accent);color:#17110c}.btn-primary:hover{background:var(--accent2)}
+    .btn-ghost{border:1px solid #45423e;color:var(--text)}.btn-ghost:hover{border-color:var(--accent)}
+    .hero-side{border:1px solid var(--line);background:linear-gradient(145deg,#1b1b1b,#131313);padding:28px;border-radius:12px;position:relative;overflow:hidden}
+    .hero-side:before{content:"";position:absolute;width:220px;height:220px;border:1px solid #f08a4326;border-radius:50%;right:-90px;top:-95px;box-shadow:0 0 0 24px #f08a4308,0 0 0 48px #f08a4305}
+    .initials{font-size:5.8rem;font-weight:800;letter-spacing:-.1em;line-height:1;color:var(--accent);position:relative}
+    .side-label{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;margin-top:18px}
+    .side-title{font-size:1.1rem;font-weight:700;margin:4px 0 20px}
+    .side-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-top:1px solid var(--line);font-size:.78rem}
+    .side-row span:first-child{color:var(--muted)}.side-row span:last-child{text-align:right}
+    .scroll-note{position:absolute;bottom:28px;left:0;color:#777;font-size:.67rem;letter-spacing:.13em;text-transform:uppercase}
+    section{padding:105px 0;border-top:1px solid rgba(255,255,255,.06)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:43px}
+    .section-no{color:var(--accent);font-size:.72rem;letter-spacing:.14em}
+    h2{font-size:clamp(2.2rem,4vw,3.5rem);letter-spacing:-.07em;line-height:1.05;margin:10px 0 0}
+    .section-intro{max-width:430px;color:var(--muted);font-size:.9rem}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+    .quote{font-size:1.65rem;line-height:1.35;letter-spacing:-.045em;font-weight:600;border-left:2px solid var(--accent);padding-left:24px;margin:0}
+    .body-copy{color:#b7b2ac;font-size:.91rem}.body-copy p{margin:0 0 17px}
+    .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+    .fact{padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+    .fact strong{display:block;color:var(--accent2);font-size:1.25rem}.fact span{color:var(--muted);font-size:.72rem}
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .skill-card{background:var(--panel);border:1px solid var(--line);padding:23px;border-radius:9px;transition:transform .25s,border .25s}
+    .skill-card:hover,.project:hover{transform:translateY(-5px);border-color:#8b5636}
+    .skill-icon{width:38px;height:38px;border:1px solid #65452f;color:var(--accent);display:grid;place-items:center;border-radius:8px;font-family:"DM Mono",monospace;font-size:.8rem}
+    .skill-card h3{font-size:1rem;margin:17px 0 8px}.skill-card p{font-size:.8rem;color:var(--muted);margin:0}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .tag{font-family:"DM Mono",monospace;font-size:.66rem;color:#d8d1c9;background:#242321;border:1px solid #393632;padding:6px 9px;border-radius:4px}
+    .timeline{border-left:1px solid #514033;margin-left:8px;padding-left:28px}
+    .timeline-item{position:relative;padding:0 0 36px}.timeline-item:last-child{padding-bottom:0}
+    .timeline-item:before{content:"";position:absolute;width:9px;height:9px;background:var(--accent);border-radius:50%;left:-33px;top:7px;box-shadow:0 0 0 5px #f08a4318}
+    .time{color:var(--accent2);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+    .timeline h3{margin:6px 0;font-size:1.15rem}.timeline p{color:var(--muted);font-size:.86rem;max-width:720px;margin:0}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .project{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px;min-height:260px;display:flex;flex-direction:column;transition:transform .25s,border .25s}
+    .project-top{display:flex;justify-content:space-between;align-items:center}
+    .project-number{font-family:"DM Mono",monospace;color:var(--accent);font-size:.75rem}
+    .project-type{font-size:.66rem;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:4px}
+    .project h3{font-size:1.35rem;letter-spacing:-.04em;margin:27px 0 9px}.project p{font-size:.84rem;color:var(--muted);margin:0;max-width:470px}
+    .project .tags{margin-top:auto;padding-top:22px}
+    .career{background:linear-gradient(120deg,#1b1713,#151515);border:1px solid #493526;border-radius:12px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+    .career h3{font-size:1.6rem;letter-spacing:-.05em;margin:0 0 12px}.career p{color:var(--muted);font-size:.88rem;margin:0}
+    .career-list{display:grid;gap:12px}.career-list div{padding:12px 0;border-bottom:1px solid #38302a;font-size:.83rem}.career-list span{color:var(--accent2);margin-right:10px}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+    .contact-copy{color:var(--muted);max-width:440px;font-size:.9rem}
+    .contact-list{display:grid;gap:10px}
+    .contact-link{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:7px;background:var(--panel);transition:border .2s}
+    .contact-link:hover{border-color:var(--accent)}.contact-link small{display:block;color:var(--muted);font-size:.68rem}.contact-link strong{font-size:.87rem}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:#777;font-size:.72rem}
+    footer .container{display:flex;justify-content:space-between;gap:20px}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:38px;padding:85px 0 100px;min-height:auto}.hero-side{max-width:500px}.scroll-note{display:none}.about-grid{grid-template-columns:1fr;gap:30px}.skills-grid{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-intro{margin-top:18px}.career{grid-template-columns:1fr}}
+    @media(max-width:600px){.container{width:min(var(--max),calc(100% - 32px))}.nav{height:66px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 22px 22px;background:#151515;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:16px}.navlinks.open{display:flex}.hero{padding-top:68px}h1{font-size:clamp(3.2rem,16vw,5rem)}section{padding:78px 0}.skills-grid,.project-grid,.contact-grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.career{padding:25px}.initials{font-size:4.8rem}footer .container{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="nav container" aria-label="Navigasi utama">
+    <a class="brand" href="#home">ERGA<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <div class="navlinks" id="navLinks">
+      <a href="#about">Tentang</a><a href="#skills">Keahlian</a><a href="#experience">Pengalaman</a><a href="#projects">Proyek</a><a href="#contact">Kontak</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="container">
+    <section class="hero" id="home" style="border:0">
+      <div class="reveal">
+        <div class="eyebrow mono"><span class="dot"></span> Personal Portfolio · Indonesia</div>
+        <h1>HELLO,<br>I’M <em>ERGA.</em></h1>
+        <p class="hero-copy">Perkenalkan, saya Erga Fadly Ramadhan. Pelajar Teknik Komputer dan Jaringan yang tertarik pada teknologi jaringan, infrastruktur server, dan pengembangan teknologi digital.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Lihat Proyek <span>↗</span></a>
+          <a class="btn btn-ghost" href="#contact">Hubungi Saya</a>
+        </div>
+      </div>
+      <aside class="hero-side reveal">
+        <div class="initials">EF.</div>
+        <div class="side-label mono">Currently learning</div>
+        <div class="side-title">Network & Technology</div>
+        <div class="side-row"><span>Pendidikan</span><span>SMK PGRI 2 Ponorogo</span></div>
+        <div class="side-row"><span>Program</span><span>Teknik Komputer & Jaringan</span></div>
+        <div class="side-row"><span>Kelas</span><span>XII TKJ 1</span></div>
+        <div class="side-row"><span>Fokus</span><span>Networking</span></div>
+      </aside>
+      <div class="scroll-note mono">Scroll untuk menjelajahi ↓</div>
+    </section>
+  </div>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal"><div><div class="section-no mono">01 / TENTANG SAYA</div><h2>Mengenal<br>lebih dekat.</h2></div><p class="section-intro">Teknologi selalu memberi ruang untuk belajar, mencoba, dan menemukan solusi. Itulah hal yang mendorong saya terus berkembang.</p></div>
+      <div class="about-grid">
+        <p class="quote reveal">“Terus belajar, beradaptasi, dan membangun kemampuan melalui pengalaman nyata.”</p>
+        <div class="body-copy reveal">
+          <p>Saya merupakan siswa kelas XII TKJ 1 di SMK PGRI 2 Ponorogo, dari program keahlian Teknik Komputer dan Jaringan. Saya memiliki minat besar pada teknologi informasi, khususnya jaringan komputer.</p>
+          <p>Saya berusaha menjadi pribadi yang disiplin, bertanggung jawab, teliti, dan mudah beradaptasi dengan lingkungan baru. Saya senang mempelajari hal-hal baru serta mengembangkan kemampuan melalui pembelajaran dan praktik.</p>
+          <p>Di luar bidang jaringan, saya juga tertarik mempelajari trading technology sebagai proyek eksplorasi dan pengembangan strategi analisis teknikal.</p>
+          <div class="facts">
+            <div class="fact"><strong>TKJ</strong><span>Bidang pendidikan</span></div>
+            <div class="fact"><strong>9 Bulan</strong><span>Pengalaman PKL</span></div>
+            <div class="fact"><strong>04+</strong><span>Area proyek & eksplorasi</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal"><div><div class="section-no mono">02 / KEAHLIAN</div><h2>Tools &<br>kompetensi.</h2></div><p class="section-intro">Keterampilan yang dipelajari melalui kegiatan sekolah, praktik, dan eksperimen mandiri.</p></div>
+      <div class="skills-grid">
+        <article class="skill-card reveal"><div class="skill-icon">NET</div><h3>Network Technology</h3><p>Dasar instalasi, konfigurasi, dan pemecahan masalah jaringan komputer.</p><div class="tags"><span class="tag">MikroTik</span><span class="tag">Cisco</span><span class="tag">Routing</span><span class="tag">Switching</span></div></article>
+        <article class="skill-card reveal"><div class="skill-icon">SYS</div><h3>Server & Linux</h3><p>Pengenalan administrasi server dan layanan berbasis Linux.</p><div class="tags"><span class="tag">Debian</span><span class="tag">Apache</span><span class="tag">Linux Server</span></div></article>
+        <article class="skill-card reveal"><div class="skill-icon">LAB</div><h3>Virtualization & Lab</h3><p>Membangun lingkungan praktik untuk pengujian sistem dan jaringan.</p><div class="tags"><span class="tag">VirtualBox</span><span class="tag">Lab Setup</span></div></article>
+        <article class="skill-card reveal"><div class="skill-icon">F/O</div><h3>Network Infrastructure</h3><p>Pengenalan instalasi jaringan dan media transmisi.</p><div class="tags"><span class="tag">Fiber Optic</span><span class="tag">Troubleshooting</span></div></article>
+        <article class="skill-card reveal"><div class="skill-icon">DOC</div><h3>Productivity</h3><p>Penyusunan dokumen, laporan, dan pengolahan data dasar.</p><div class="tags"><span class="tag">Microsoft Word</span><span class="tag">Microsoft Excel</span></div></article>
+        <article class="skill-card reveal"><div class="skill-icon">TEAM</div><h3>Personal Skills</h3><p>Komunikasi, kerja sama tim, ketelitian, dan tanggung jawab.</p><div class="tags"><span class="tag">Teamwork</span><span class="tag">Adaptability</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-head reveal"><div><div class="section-no mono">03 / PENDIDIKAN & PENGALAMAN</div><h2>Perjalanan<br>belajar.</h2></div><p class="section-intro">Pengalaman yang membentuk keterampilan teknis, kedisiplinan, dan tanggung jawab.</p></div>
+      <div class="timeline">
+        <article class="timeline-item reveal"><div class="time mono">Pendidikan saat ini</div><h3>SMK PGRI 2 Ponorogo — Teknik Komputer dan Jaringan</h3><p>Siswa kelas XII TKJ 1. Mempelajari dasar komputer, jaringan, konfigurasi perangkat jaringan, pemeliharaan, serta troubleshooting.</p></article>
+        <article class="timeline-item reveal"><div class="time mono">Praktik Kerja Lapangan · 9 Bulan</div><h3>PT Sembilan Media Data Nusaraya — Teknisi</h3><p>Terlibat dalam troubleshooting dan instalasi jaringan. Pengalaman ini membantu saya memahami permasalahan jaringan secara langsung dan mengenal lingkungan kerja.</p></article>
+        <article class="timeline-item reveal"><div class="time mono">Kegiatan sekolah</div><h3>Sekretaris — Bakti Dharma Pramuka Kelompok 1</h3><p>Bertanggung jawab menyusun dan membuat laporan kegiatan. Pengalaman ini melatih administrasi, ketelitian, dan tanggung jawab.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-head reveal"><div><div class="section-no mono">04 / PROYEK</div><h2>Hal yang saya<br>kerjakan.</h2></div><p class="section-intro">Kumpulan praktik, eksperimen, dan proyek yang berkaitan dengan jaringan, server, serta teknologi trading.</p></div>
+      <div class="project-grid">
+        <article class="project reveal"><div class="project-top"><span class="project-number">PROJECT / 01</span><span class="project-type">Server & Linux</span></div><h3>Debian Server Setup</h3><p>Eksperimen instalasi dan konfigurasi Debian, Apache2, SSH, serta pemantauan layanan server dalam lingkungan VirtualBox.</p><div class="tags"><span class="tag">Debian</span><span class="tag">Apache2</span><span class="tag">VirtualBox</span></div></article>
+        <article class="project reveal"><div class="project-top"><span class="project-number">PROJECT / 02</span><span class="project-type">Network Simulation</span></div><h3>Cisco Packet Tracer</h3><p>Latihan perancangan topologi, konfigurasi routing, DHCP, dan pengujian konektivitas antarjaringan.</p><div class="tags"><span class="tag">Cisco</span><span class="tag">Routing</span><span class="tag">DHCP</span></div></article>
+        <article class="project reveal"><div class="project-top"><span class="project-number">PROJECT / 03</span><span class="project-type">Technology Initiative</span></div><h3>SENTRY Technology</h3><p>Inisiatif proyek teknologi digital yang dikembangkan dengan fokus pada layanan VPS, pengembangan website, dan produk Expert Advisor untuk MetaTrader 5.</p><div class="tags"><span class="tag">VPS</span><span class="tag">Web Development</span><span class="tag">MT5</span></div></article>
+        <article class="project reveal"><div class="project-top"><span class="project-number">PROJECT / 04</span><span class="project-type">Trading Research</span></div><h3>SENTRY Capital Investment</h3><p>Proyek pembelajaran dan evaluasi strategi analisis teknikal pada XAUUSD dengan pendekatan Support & Resistance serta kombinasi EMA 8 dan EMA 14.</p><div class="tags"><span class="tag">XAUUSD</span><span class="tag">SNR</span><span class="tag">EMA 8 / 14</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="goals">
+    <div class="container">
+      <div class="section-head reveal"><div><div class="section-no mono">05 / TUJUAN</div><h2>Terus bertumbuh.</h2></div></div>
+      <div class="career reveal">
+        <div><h3>Membangun karier di bidang teknologi informasi.</h3><p>Setelah lulus dari SMK, saya ingin bekerja di bidang teknologi informasi, khususnya sebagai IT Support atau teknisi jaringan. Saya ingin terus meningkatkan keterampilan, menambah pengalaman, dan mengikuti perkembangan teknologi.</p></div>
+        <div class="career-list"><div><span>01</span> Mengembangkan kemampuan jaringan komputer</div><div><span>02</span> Memperdalam administrasi server dan troubleshooting</div><div><span>03</span> Mendapatkan pengalaman profesional</div><div><span>04</span> Terus belajar teknologi baru</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head reveal"><div><div class="section-no mono">06 / KONTAK</div><h2>Mari terhubung.</h2></div></div>
+      <div class="contact-grid">
+        <p class="contact-copy reveal">Terima kasih telah mengunjungi portofolio saya. Silakan hubungi saya melalui email atau kunjungi profil media sosial berikut.</p>
+        <div class="contact-list reveal">
+          <a class="contact-link" href="mailto:ergafadly905@gmail.com"><span><small>Email</small><strong>ergafadly905@gmail.com</strong></span><span>↗</span></a>
+          <a class="contact-link" href="https://github.com/ergafadly905-netizen" target="_blank" rel="noopener noreferrer"><span><small>GitHub</small><strong>ergafadly905-netizen</strong></span><span>↗</span></a>
+          <a class="contact-link" href="https://instagram.com/ergafdly" target="_blank" rel="noopener noreferrer"><span><small>Instagram</small><strong>@ergafdly</strong></span><span>↗</span></a>
+          <a class="contact-link" href="https://www.tiktok.com/@ergfdly" target="_blank" rel="noopener noreferrer"><span><small>TikTok</small><strong>@ergfdly</strong></span><span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container"><span>© <span id="year"></span> Erga Fadly Ramadhan.</span><span class="mono">Dibuat dengan semangat untuk terus belajar.</span></div></footer>
+<script>
+  const menuBtn=document.getElementById('menuBtn');
+  const navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+  document.getElementById('year').textContent=new Date().getFullYear();
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  const sections=[...document.querySelectorAll('main section[id]')];
+  const links=[...document.querySelectorAll('.navlinks a')];
+  const activeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));}}),{rootMargin:'-35% 0px -55% 0px'});
+  sections.forEach(section=>activeObserver.observe(section));
+</script>
+</body>
+</html>
